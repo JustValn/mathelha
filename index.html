@@ -77,7 +77,6 @@
       --shadow-lux: 0 14px 36px rgba(15, 21, 36, 0.08);
     }
 
-    /* Dynamic Spotlight Focus based on active team turn */
     body[data-turn="a"] {
       --spot-a-alpha: 0.29;
       --spot-b-alpha: 0.06;
@@ -103,7 +102,6 @@
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    /* Broadcast Stage Canvas: Architectural dots + Dual Spotlights */
     body {
       background-image:
         radial-gradient(circle at 10% -5%, rgba(0, 212, 255, var(--spot-a-alpha)), transparent 42%),
@@ -123,7 +121,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Luxury Smoked-Glass Card (Static light blur for rock-solid 60fps) */
     .lux-card {
       background: var(--glass-bg);
       border: 1px solid var(--glass-border);
@@ -150,7 +147,6 @@
       box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.22);
     }
 
-    /* Tactile 3D Arcade Buttons with Shine Sweep */
     .btn-3d {
       position: relative;
       overflow: hidden;
@@ -222,7 +218,6 @@
       box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
     }
 
-    /* Wordmark Gradient */
     .wordmark-grad {
       background: linear-gradient(135deg, #ffffff 0%, #ffe08a 42%, #ff9a3c 100%);
       -webkit-background-clip: text;
@@ -236,7 +231,6 @@
       color: transparent;
     }
 
-    /* Hero Floating Decorative Mini-Cards (GPU translate3d only) */
     @keyframes floatA {
       0%, 100% { transform: translate3d(0, 0, 0) rotate(-7deg); }
       50% { transform: translate3d(0, -10px, 0) rotate(-5deg); }
@@ -248,7 +242,6 @@
     .float-a { animation: floatA 5.5s ease-in-out infinite; }
     .float-b { animation: floatB 6.2s ease-in-out infinite; }
 
-    /* Screen Transitions */
     @keyframes stageEnter {
       from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.99); }
       to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
@@ -257,7 +250,6 @@
       animation: stageEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* PURE WHITE QR PEDESTAL (Zero filters/gradients on QR pixels!) */
     .qr-pedestal-wrap {
       position: relative;
       display: inline-flex;
@@ -313,7 +305,6 @@
       background-color: #ffffff;
     }
 
-    /* Final 10-second Tension Vignette */
     #tension-vignette {
       position: fixed;
       inset: 0;
@@ -331,7 +322,6 @@
       animation: vignettePulse 0.7s ease-in-out infinite;
     }
 
-    /* Trophy Halo Rotation */
     @keyframes slowSpin {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
@@ -340,7 +330,6 @@
       animation: slowSpin 18s linear infinite;
     }
 
-    /* Urgent Timer Digit Pulse */
     @keyframes digitPulse {
       0%, 100% { transform: scale(1); }
       50% { transform: scale(1.07); }
@@ -432,21 +421,13 @@
   }
 })();
 </script>
-  <!-- Final 10s Screen Edge Tension Vignette -->
+
   <div id="tension-vignette"></div>
-
-  <!-- Confetti Canvas (Only active on Victory screen!) -->
   <canvas id="confetti-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-[70] hidden"></canvas>
-
-  <!-- Inline Toast -->
   <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-[100] max-w-[92vw] px-5 py-2.5 rounded-2xl lux-card font-bold text-xs sm:text-sm text-center border border-amber-400/50"></div>
 
-  <!-- =========================================================================
-   * PERSISTENT MINIMAL GLASS TOP BAR
-   * ========================================================================= -->
   <header class="sticky top-0 z-40 border-b border-[var(--glass-border)] bg-[var(--glass-bg)]">
     <div class="max-w-6xl mx-auto px-3.5 sm:px-6 h-16 flex items-center justify-between gap-2">
-      <!-- Brand Logo -->
       <button type="button" onclick="goToLanding()" class="flex items-center gap-2.5 cursor-pointer text-right">
         <svg class="w-10 h-10 shrink-0" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs>
@@ -468,16 +449,14 @@
         </div>
       </button>
 
-      <!-- Utility Pills -->
       <div class="flex items-center gap-1.5 sm:gap-2">
-        <!-- Played Cards Mini Progress Pill -->
         <button type="button" onclick="openSetupFromHeader()" title="البطاقات الملعوبة"
           class="btn-3d btn-glass px-2.5 sm:px-3 h-10 rounded-xl flex items-center gap-2 text-xs font-extrabold tabular">
           <svg class="w-4 h-4 -rotate-90" viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-opacity="0.18" stroke-width="3"></circle>
             <circle id="hdr-ring" cx="12" cy="12" r="9" fill="none" stroke="#ffb800" stroke-width="3" stroke-linecap="round" stroke-dasharray="56.55" stroke-dashoffset="56.55"></circle>
           </svg>
-          <span id="hdr-played-text">0/400</span>
+          <span id="hdr-played-text">0/283</span>
         </button>
 
         <button type="button" onclick="toggleMute()" id="btn-mute" title="الصوت"
@@ -498,19 +477,14 @@
     </div>
   </header>
 
-  <!-- =========================================================================
-   * BROADCAST GAME HUD (Scoreboard Bug — Active on gameplay screens)
-   * ========================================================================= -->
   <div id="game-hud" class="hidden max-w-4xl mx-auto px-3.5 sm:px-6 pt-3.5">
     <div class="lux-card px-2.5 py-2 sm:px-4 sm:py-2.5 grid grid-cols-3 items-center gap-2">
-      <!-- Team A -->
       <div id="hud-a-box" class="rounded-2xl px-2.5 py-1.5 sm:px-3.5 sm:py-2 flex items-center gap-2 border-b-2 border-transparent transition-all">
         <span class="w-3 h-3 rounded-full bg-[var(--team-a)] shrink-0 shadow-[0_0_10px_var(--team-a)]"></span>
         <span id="hud-a-name" class="font-display text-xs sm:text-sm font-extrabold truncate">فريق البرق</span>
         <span id="hud-a-score" class="mr-auto font-display text-2xl sm:text-3xl font-black tabular text-[var(--team-a)]">0</span>
       </div>
 
-      <!-- Center Round Pill -->
       <div class="text-center leading-tight">
         <div id="hud-round" class="font-display text-[11px] sm:text-sm font-black">الجولة 1 من 5</div>
         <button type="button" onclick="confirmHomePrompt()" class="text-[10px] font-bold text-[var(--ink-secondary)] hover:text-amber-400 cursor-pointer mt-0.5">
@@ -518,7 +492,6 @@
         </button>
       </div>
 
-      <!-- Team B -->
       <div id="hud-b-box" class="rounded-2xl px-2.5 py-1.5 sm:px-3.5 sm:py-2 flex items-center gap-2 border-b-2 border-transparent transition-all">
         <span id="hud-b-score" class="font-display text-2xl sm:text-3xl font-black tabular text-[var(--team-b)]">0</span>
         <span id="hud-b-name" class="mr-auto font-display text-xs sm:text-sm font-extrabold truncate">فريق اللهب</span>
@@ -527,19 +500,14 @@
     </div>
   </div>
 
-  <!-- =========================================================================
-   * MAIN STAGE CONTAINER
-   * ========================================================================= -->
   <main class="max-w-6xl mx-auto px-3.5 sm:px-6 py-5 sm:py-8 pb-24">
 
-    <!-- ==================== 1. HERO LANDING SCREEN ==================== -->
     <section id="screen-landing" class="stage-enter min-h-[76vh] flex flex-col items-center justify-center text-center relative py-6">
-      <!-- Floating Decorative Category Mini-Cards (Desktop/Tablet) -->
       <div class="hidden md:flex float-a absolute top-8 right-6 lux-card-sm px-4 py-3 items-center gap-2.5 border border-amber-400/35">
         <span class="text-2xl">🎬</span>
         <div class="text-right leading-tight">
-          <div class="font-display text-xs font-black text-amber-400">أفلام</div>
-          <div class="text-[10px] text-[var(--ink-secondary)]">120 بطاقة</div>
+          <div class="font-display text-xs font-black text-amber-400">أفلام أجنبية</div>
+          <div class="text-[10px] text-[var(--ink-secondary)]">90 بطاقة</div>
         </div>
       </div>
       <div class="hidden md:flex float-b absolute top-14 left-6 lux-card-sm px-4 py-3 items-center gap-2.5 border border-violet-400/35">
@@ -552,19 +520,18 @@
       <div class="hidden md:flex float-b absolute bottom-16 right-12 lux-card-sm px-4 py-3 items-center gap-2.5 border border-rose-400/35">
         <span class="text-2xl">📺</span>
         <div class="text-right leading-tight">
-          <div class="font-display text-xs font-black text-rose-400">مسلسلات</div>
-          <div class="text-[10px] text-[var(--ink-secondary)]">120 بطاقة</div>
+          <div class="font-display text-xs font-black text-rose-400">مسلسلات أجنبية</div>
+          <div class="text-[10px] text-[var(--ink-secondary)]">65 بطاقة</div>
         </div>
       </div>
       <div class="hidden md:flex float-a absolute bottom-20 left-12 lux-card-sm px-4 py-3 items-center gap-2.5 border border-emerald-400/35">
         <span class="text-2xl">✨</span>
         <div class="text-right leading-tight">
           <div class="font-display text-xs font-black text-emerald-400">أنمي وعام</div>
-          <div class="text-[10px] text-[var(--ink-secondary)]">80 بطاقة</div>
+          <div class="text-[10px] text-[var(--ink-secondary)]">48 بطاقة</div>
         </div>
       </div>
 
-      <!-- Centerpiece Theatrical Emblem -->
       <div class="mb-5 relative">
         <svg class="w-24 h-24 sm:w-28 sm:h-28 drop-shadow-[0_18px_36px_rgba(255,184,0,0.28)]" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs>
@@ -583,13 +550,11 @@
         </svg>
       </div>
 
-      <!-- Broadcast Badge -->
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full lux-card-sm border border-amber-400/40 text-amber-400 text-xs font-extrabold mb-3">
         <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
         <span>إصدار الاستوديو المباشر</span>
       </div>
 
-      <!-- Massive Title -->
       <h1 class="font-display font-black wordmark-grad leading-none tracking-tight mb-4"
         style="font-size: clamp(3.4rem, 11vw, 6.2rem);">
         مثّلها!
@@ -599,15 +564,13 @@
         لعبة التمثيل الصامت للجمعات بتصميم تلفزيوني مباشر — صوّر الباركود بجوالك لتظهر لك <strong class="text-[var(--ink-primary)]">صورة العمل واسمه فوراً</strong> ومثّله لفريقك قبل نهاية الوقت!
       </p>
 
-      <!-- Live Stat Pills -->
       <div class="flex flex-wrap items-center justify-center gap-2 mb-8">
-        <span class="lux-card-sm px-3.5 py-1.5 text-xs font-bold text-amber-400">🎴 400 بطاقة فريدة</span>
+        <span class="lux-card-sm px-3.5 py-1.5 text-xs font-bold text-amber-400">🎴 283 بطاقة فريدة</span>
         <span class="lux-card-sm px-3.5 py-1.5 text-xs font-bold text-violet-400">🗂️ 5 تصنيفات</span>
         <span class="lux-card-sm px-3.5 py-1.5 text-xs font-bold text-sky-400">📷 باركود صور فوري</span>
         <span class="lux-card-sm px-3.5 py-1.5 text-xs font-bold text-emerald-400">🎲 قرعة فرق ذكية</span>
       </div>
 
-      <!-- Primary CTAs -->
       <div class="flex flex-col sm:flex-row items-center justify-center gap-3 w-full max-w-md px-2">
         <button type="button" onclick="openSetupScreen()"
           class="btn-3d btn-shine btn-gold w-full sm:flex-1 py-4 px-8 rounded-2xl font-display font-black text-lg sm:text-xl">
@@ -620,7 +583,6 @@
       </div>
     </section>
 
-    <!-- ==================== 2. SETUP STUDIO (BENTO GRID) ==================== -->
     <section id="screen-setup" class="hidden stage-enter space-y-5">
       <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
@@ -631,7 +593,6 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <!-- Bento Card 1: Players & Teams (7 cols) -->
         <div class="lux-card p-5 sm:p-6 lg:col-span-7 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="font-display text-lg font-black flex items-center gap-2"><span>👥</span><span>اللاعبون والفرق</span></h3>
@@ -667,7 +628,6 @@
           <div id="players-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 pt-1"></div>
         </div>
 
-        <!-- Bento Card 3: Round Settings (5 cols) -->
         <div class="lux-card p-5 sm:p-6 lg:col-span-5 flex flex-col justify-between gap-5">
           <div class="space-y-4">
             <h3 class="font-display text-lg font-black flex items-center gap-2"><span>⏱️</span><span>إعدادات الجولة</span></h3>
@@ -695,7 +655,6 @@
             </div>
           </div>
 
-          <!-- Inline Reset History (Zero browser alert/confirm) -->
           <div class="lux-card-sm p-3.5 flex flex-wrap items-center justify-between gap-2">
             <div class="text-xs font-bold">
               <span class="text-[var(--ink-secondary)]">سجل البطاقات:</span>
@@ -718,11 +677,10 @@
           </div>
         </div>
 
-        <!-- Bento Card 2: Categories (Full 12 cols) -->
         <div class="lux-card p-5 sm:p-6 lg:col-span-12 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 class="font-display text-lg font-black flex items-center gap-2"><span>🗂️</span><span>التصنيفات (بنك الـ 400 بطاقة)</span></h3>
+              <h3 class="font-display text-lg font-black flex items-center gap-2"><span>🗂️</span><span>التصنيفات (بنك الـ 283 بطاقة)</span></h3>
               <p class="text-[11px] text-[var(--ink-secondary)] mt-0.5">اختر التصنيفات التي ترغب بلعبها الليلة</p>
             </div>
             <div class="flex items-center gap-1.5">
@@ -734,11 +692,10 @@
         </div>
       </div>
 
-      <!-- Sticky Bottom Action Bar -->
       <div class="sticky bottom-3 z-30 lux-card p-3 sm:p-4 flex flex-col sm:flex-row items-center justify-between gap-3 border border-amber-400/35">
         <div class="flex flex-wrap items-center justify-center gap-2 text-xs font-bold">
           <span class="lux-card-sm px-3 py-1.5 tabular">👥 <span id="bar-pcount">6</span> لاعبين</span>
-          <span class="lux-card-sm px-3 py-1.5 tabular text-emerald-400">🎴 <span id="bar-cards">400</span> بطاقة جاهزة</span>
+          <span class="lux-card-sm px-3 py-1.5 tabular text-emerald-400">🎴 <span id="bar-cards">283</span> بطاقة جاهزة</span>
           <span class="lux-card-sm px-3 py-1.5 tabular text-amber-400">⏱️ <span id="bar-time">60</span>ث</span>
         </div>
         <button type="button" onclick="startLottery()"
@@ -748,7 +705,6 @@
       </div>
     </section>
 
-    <!-- ==================== 3. LIVE BROADCAST TEAM DRAW ==================== -->
     <section id="screen-lottery" class="hidden stage-enter space-y-5">
       <div class="text-center space-y-1.5">
         <h2 class="font-display text-2xl sm:text-4xl font-black">🎲 القرعة المباشرة</h2>
@@ -756,7 +712,6 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-stretch gap-4">
-        <!-- Team A Arena -->
         <div class="lux-card p-5 space-y-3 border-2 border-[var(--team-a)]/50">
           <div class="flex items-center justify-between">
             <h3 id="lot-a-name" class="font-display text-xl font-black text-[var(--team-a)]">فريق البرق</h3>
@@ -765,14 +720,12 @@
           <div id="lot-a-list" class="space-y-2 min-h-[140px]"></div>
         </div>
 
-        <!-- Glowing VS Badge -->
         <div class="flex items-center justify-center">
           <div class="w-16 h-16 rounded-full btn-gold font-display font-black text-xl flex items-center justify-center shadow-[0_0_32px_rgba(255,184,0,0.4)]">
             VS
           </div>
         </div>
 
-        <!-- Team B Arena -->
         <div class="lux-card p-5 space-y-3 border-2 border-[var(--team-b)]/50">
           <div class="flex items-center justify-between">
             <h3 id="lot-b-name" class="font-display text-xl font-black text-[var(--team-b)]">فريق اللهب</h3>
@@ -796,7 +749,6 @@
       </button>
     </section>
 
-    <!-- ==================== 4. TURN HANDOFF SCREEN ==================== -->
     <section id="screen-handoff" class="hidden stage-enter min-h-[65vh] flex items-center justify-center">
       <div class="lux-card p-6 sm:p-10 max-w-lg w-full text-center space-y-5">
         <div id="ho-team-pill" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full font-display font-black text-sm"></div>
@@ -814,17 +766,14 @@
       </div>
     </section>
 
-    <!-- ==================== 5. VIP SECRET QR STAGE ==================== -->
     <section id="screen-qr" class="hidden stage-enter">
       <div class="lux-card p-5 sm:p-7 max-w-xl mx-auto text-center space-y-4">
-        <!-- Category Hero & Word Count (Secret Title NEVER displayed!) -->
         <div class="flex flex-wrap items-center justify-center gap-2">
           <span id="qr-cat-pill" class="px-4 py-1.5 rounded-full font-display font-black text-xs sm:text-sm inline-flex items-center gap-1.5"></span>
           <span id="qr-words-pill" class="px-3.5 py-1.5 rounded-full lux-card-sm font-display font-bold text-xs sm:text-sm tabular"></span>
         </div>
         <p id="qr-cat-brief" class="text-xs sm:text-sm text-[var(--ink-secondary)] font-semibold max-w-md mx-auto"></p>
 
-        <!-- Solid Pure White QR Pedestal with Corner Viewfinder Brackets -->
         <div class="flex flex-col items-center gap-2 py-1">
           <div class="qr-pedestal-wrap">
             <span class="qr-corner qr-c-tl"></span>
@@ -840,14 +789,12 @@
           </p>
         </div>
 
-        <!-- Press-and-Hold Privacy Reveal Box -->
         <div id="peek-panel" class="hidden lux-card-sm p-4 border-2 border-amber-400 space-y-1">
           <div class="text-[11px] font-bold text-amber-400">الكلمة السرية (تختفي فور رفع الإصبع):</div>
           <div id="peek-title" class="font-display text-2xl font-black"></div>
           <div id="peek-hint" class="text-xs sm:text-sm text-[var(--ink-secondary)]"></div>
         </div>
 
-        <!-- Utility Row -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
           <button type="button" onclick="openQrZoomModal()" class="btn-3d btn-glass py-2.5 rounded-xl text-xs font-bold">
             تكبير الباركود 🔍
@@ -861,7 +808,6 @@
           </button>
         </div>
 
-        <!-- Giant Start Acting CTA -->
         <button type="button" onclick="startActingStage()"
           class="btn-3d btn-shine btn-emerald w-full py-4 rounded-2xl font-display font-black text-lg sm:text-xl">
           ابدأ التمثيل الآن 🎬
@@ -869,16 +815,13 @@
       </div>
     </section>
 
-    <!-- ==================== 6. ACTIVE CHARADES TIMER STAGE ==================== -->
     <section id="screen-active" class="hidden stage-enter">
       <div class="lux-card p-5 sm:p-7 max-w-xl mx-auto text-center space-y-5">
-        <!-- Compact Category Reminder -->
         <div class="flex flex-wrap items-center justify-center gap-2">
           <span id="act-cat-pill" class="px-3.5 py-1 rounded-full font-display font-black text-xs inline-flex items-center gap-1.5"></span>
           <span id="act-words-pill" class="px-3 py-1 rounded-full lux-card-sm font-bold text-xs tabular"></span>
         </div>
 
-        <!-- Giant SVG Chrono Ring -->
         <div class="flex flex-col items-center gap-3">
           <div id="chrono-wrap" class="relative w-52 h-52 sm:w-60 sm:h-60 flex items-center justify-center">
             <svg class="w-full h-full -rotate-90" viewBox="0 0 140 140">
@@ -892,13 +835,11 @@
             </div>
           </div>
 
-          <!-- Thin Progress Rail -->
           <div class="w-full max-w-xs h-1.5 rounded-full bg-white/10 overflow-hidden">
             <div id="chrono-rail" class="h-full bg-[var(--team-a)] transition-all duration-300" style="width: 100%;"></div>
           </div>
         </div>
 
-        <!-- Time Up Dramatic Panel -->
         <div id="timeup-panel" class="hidden lux-card-sm p-4 border-2 border-rose-500 space-y-3">
           <div class="font-display text-2xl font-black text-rose-400">انتهى الوقت! ⏰</div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -908,7 +849,6 @@
           </div>
         </div>
 
-        <!-- Primary Action Deck -->
         <div class="grid grid-cols-2 gap-3">
           <button type="button" onclick="finishTurn(true)"
             class="btn-3d btn-shine btn-emerald py-4 sm:py-5 rounded-2xl font-display font-black text-lg sm:text-xl">
@@ -920,7 +860,6 @@
           </button>
         </div>
 
-        <!-- Always-Visible Utility Row -->
         <div class="grid grid-cols-3 gap-2">
           <button type="button" onclick="resetTimer()" class="btn-3d btn-glass py-2.5 rounded-xl text-xs font-extrabold text-amber-400">
             إعادة الوقت ↻
@@ -935,12 +874,10 @@
       </div>
     </section>
 
-    <!-- ==================== 7. TURN SUMMARY & REVEAL ==================== -->
     <section id="screen-summary" class="hidden stage-enter">
       <div class="lux-card p-6 sm:p-8 max-w-xl mx-auto text-center space-y-5">
         <div id="sum-delta-badge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full font-display font-black text-sm"></div>
 
-        <!-- Dramatic Reveal Card -->
         <div class="lux-card-sm p-5 space-y-2.5 border border-amber-400/35">
           <span id="sum-cat-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-display font-black"></span>
           <h2 id="sum-title" class="font-display text-2xl sm:text-3xl font-black leading-snug">—</h2>
@@ -965,10 +902,8 @@
       </div>
     </section>
 
-    <!-- ==================== 8. VICTORY PODIUM ==================== -->
     <section id="screen-winner" class="hidden stage-enter">
       <div class="lux-card p-7 sm:p-10 max-w-2xl mx-auto text-center space-y-6 relative overflow-hidden">
-        <!-- Custom SVG Trophy with Rotating Halo Rays -->
         <div class="relative w-32 h-32 mx-auto flex items-center justify-center">
           <svg class="halo-spin absolute inset-0 w-full h-full opacity-25" viewBox="0 0 120 120" fill="none">
             <path d="M60 4L66 24L84 12L78 32L100 30L86 48L108 58L88 64L102 82L82 78L84 100L66 86L60 112L54 86L36 100L38 78L18 82L32 64L12 58L34 48L20 30L42 32L36 12L54 24L60 4Z" fill="#ffb800"/>
@@ -986,7 +921,6 @@
           <p id="win-sub" class="text-xs sm:text-base text-[var(--ink-secondary)] font-semibold">—</p>
         </div>
 
-        <!-- Head-to-Head Score Bar -->
         <div class="space-y-3">
           <div class="grid grid-cols-2 gap-3">
             <div class="lux-card-sm p-4 border-2 border-[var(--team-a)]/50">
@@ -1021,7 +955,6 @@
     </section>
   </main>
 
-  <!-- ==================== ZOOMED QR MODAL ==================== -->
   <div id="qr-zoom-modal" class="hidden fixed inset-0 z-50 items-center justify-center bg-black/90 p-4">
     <div class="bg-white text-slate-950 rounded-3xl p-5 max-w-md w-full text-center space-y-3 shadow-2xl">
       <div class="flex items-center justify-between">
@@ -1034,7 +967,6 @@
     </div>
   </div>
 
-  <!-- ==================== HOW TO PLAY MODAL ==================== -->
   <div id="rules-modal" class="hidden fixed inset-0 z-50 items-center justify-center bg-black/80 p-4">
     <div class="lux-card max-w-md w-full p-6 space-y-4">
       <div class="flex items-center justify-between">
@@ -1051,7 +983,6 @@
     </div>
   </div>
 
-  <!-- ==================== CONFIRM HOME MODAL (No browser confirm()) ==================== -->
   <div id="home-modal" class="hidden fixed inset-0 z-50 items-center justify-center bg-black/80 p-4">
     <div class="lux-card max-w-sm w-full p-6 text-center space-y-4">
       <div class="text-4xl">🏠</div>
@@ -1068,29 +999,26 @@
     (function () {
       'use strict';
 
-      // =====================================================================
-      // 1. CATEGORIES (Signature Colors + Custom Inline SVG Icons + Search Keyword)
-      // =====================================================================
       const CATEGORIES = {
         movies: {
-          key: 'movies', label: 'أفلام', searchKw: 'فيلم',
-          desc: 'أفلام عالمية وعربية شهيرة — مثّل أبرز مشهد أو شخصية!',
+          key: 'movies', label: 'أفلام أجنبية', searchKw: 'movie',
+          desc: 'أشهر الأفلام العالمية — مثّل أبرز مشهد أو شخصية!',
           color: '#f59e0b',
           pillClass: 'bg-amber-500/20 border border-amber-400/50 text-amber-400',
           borderStyle: '#f59e0b',
           svg: '<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 8l18-3-1-3-17 3v3zM8 7l2-3M14 6l2-3"/></svg>'
         },
         series: {
-          key: 'series', label: 'مسلسلات', searchKw: 'مسلسل',
-          desc: 'مسلسلات عالمية وخليجية وعربية محبوبة!',
+          key: 'series', label: 'مسلسلات أجنبية', searchKw: 'TV series',
+          desc: 'أشهر المسلسلات العالمية المحبوبة!',
           color: '#f43f5e',
           pillClass: 'bg-rose-500/20 border border-rose-400/50 text-rose-400',
           borderStyle: '#f43f5e',
           svg: '<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M10 9.5l5 2.5-5 2.5v-5z" fill="currentColor"/><path d="M8 21h8"/></svg>'
         },
         games: {
-          key: 'games', label: 'ألعاب فيديو', searchKw: 'لعبة',
-          desc: 'أشهر ألعاب الفيديو — مثّل طريقة اللعب أو أشهر حركة!',
+          key: 'games', label: 'ألعاب فيديو', searchKw: 'video game',
+          desc: 'أشهر ألعاب الفيديو العالمية — مثّل طريقة اللعب أو أشهر حركة!',
           color: '#8b5cf6',
           pillClass: 'bg-violet-500/20 border border-violet-400/50 text-violet-400',
           borderStyle: '#8b5cf6',
@@ -1098,14 +1026,14 @@
         },
         general: {
           key: 'general', label: 'عام', searchKw: '',
-          desc: 'مواقف يومية وحيوانات وفعاليات سعودية مضحكة!',
+          desc: 'مواقف يومية وحيوانات وفعاليات مضحكة!',
           color: '#10b981',
           pillClass: 'bg-emerald-500/20 border border-emerald-400/50 text-emerald-400',
           borderStyle: '#10b981',
           svg: '<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z"/></svg>'
         },
         anime: {
-          key: 'anime', label: 'أنمي ومنوعات', searchKw: 'أنمي',
+          key: 'anime', label: 'أنمي ومنوعات', searchKw: 'anime',
           desc: 'أنمي ورسوم متحركة كلاسيكية وحركات خارقة!',
           color: '#ec4899',
           pillClass: 'bg-pink-500/20 border border-pink-400/50 text-pink-400',
@@ -1114,339 +1042,249 @@
         }
       };
 
-      // =====================================================================
-      // 2. COMPLETE UNIQUE 400-CARD BANK (120 + 120 + 80 + 40 + 40 = 400)
-      // =====================================================================
       const BANK_RAW = {
         movies: [
-          'تيتانيك|دراما ورومانسية على سفينة',
-          'أفاتار|خيال علمي وكوكب أزرق',
-          'الجوكر|دراما نفسية وبطل شرير',
-          'إنسبشن|أحلام داخل أحلام',
-          'إنترستيلر|سفر عبر الفضاء والثقب الأسود',
-          'العراب|دراما مافيا كلاسيكية',
-          'الماتريكس|عالم افتراضي وحبتان',
-          'فارس الظلام|بطل خارق في غوثام',
-          'جون ويك|أكشن وانتقام قاتل مأجور',
-          'فورست غامب|قصة حياة استثنائية',
-          'حرب النجوم|ملحمة سيوف الليزر والفضاء',
-          'سيد الخواتم|رحلة الخاتم والخيال الملحمي',
-          'هاري بوتر|مدرسة السحر والعصي',
-          'قراصنة الكاريبي|مغامرات بحرية وكنوز',
-          'الحديقة الجوراسية|ديناصورات في جزيرة',
-          'نادي القتال|أكشن وغموض نفسي',
-          'الذئب في وول ستريت|مال وطمع وكوميديا سوداء',
-          'سبايدر مان|بطل خارق وخيوط عنكبوت',
-          'المنتقمون: نهاية اللعبة|معركة أبطال مارفل الكبرى',
-          'الرجل الحديدي|بدلة حديدية وتقنية خارقة',
-          'المصارع|حلبة روما التاريخية',
-          'شجاعة قلب|معركة حرية أسكتلندية',
-          'الخلاص من شاوشانك|هروب وذكاء داخل السجن',
-          'سكارفيس|صعود وسقوط عصابات ميامي',
-          'بالب فيكشن|جريمة وحوارات شهيرة',
-          'مهمات مستحيلة|جاسوسية ومطاردات خطيرة',
-          'السرعة والغضب|سباقات سيارات وعائلة',
-          'باتمان|محقق الظلام في المدينة',
-          'أوبنهايمر|قصة اختراع القنبلة الذرية',
-          'ديون|كوكب رملي وديدان عملاقة',
-          'العودة إلى المستقبل|سيارة تسافر عبر الزمن',
-          'صائد الأشباح|مطاردة أرواح في نيويورك',
-          'وحدي في المنزل|طفل يصد لصوصاً بفخاخ',
-          'إنديانا جونز|عالم آثار ومغامرات',
-          'ترمينيتور|روبوت قاتل من المستقبل',
-          'روكي|ملاكمة وإرادة حديدية',
-          'كراتيه كيد|تدريب فنون قتالية وصبر',
-          'جوماندجي|لعبة لوحية تتحول لحقيقة',
-          'حكاية لعبة|ألعاب تنبض بالحياة',
-          'الأسد الملك|مملكة الحيوانات والسافانا',
-          'البحث عن نيمو|سمكة ضائعة في المحيط',
-          'شريك|غول أخضر وأميرته',
-          'فروزن|ملكة الثلج وشقيقتها',
-          'الفأر الطباخ|فأر يحلم بأن يصبح شيفاً',
-          'الوحوش المحدودة|شركة تخيف الأطفال ليلاً',
-          'فوق|منزل يطير بآلاف البالونات',
-          'وول-إي|روبوت ينظف كوكب الأرض',
-          'كونغ فو باندا|دب باندا مقاتل كونغ فو',
-          'كوكو|موسيقى وعالم الأجداد',
-          'المخطوفة|فتاة في عالم أرواح سحري',
-          'سيارات|سباقات سيارات تتكلم',
-          'المينيونز|كائنات صفراء مضحكة',
-          'الخارقون|عائلة أبطال خارقين',
-          'علاء الدين|مصباح سحري وجني',
-          'الجميلة والوحش|قلعة مسحورة ووردة',
-          'طرزان|شاب تربى في الغابة',
-          'العصر الجليدي|ماموث وكسلان وسنجاب',
-          'مدغشقر|حيوانات حديقة في جزيرة',
-          'كيف تدرب تنينك|صداقة فتى وتنين',
-          'زوتوبيا|مدينة حيوانات وشرطية أرنب',
-          'الشعوذة|رعب وبيت مسكون',
-          'إت|مهرج مرعب في المجاري',
-          'المنشار|ألغاز واختبارات نجاة',
-          'الصرخة|قاتل مقنع واتصال هاتف',
-          'طارد الأرواح الشريرة|كلاسيكية رعب شهيرة',
-          'مكان هادئ|البقاء بالصمت التام',
-          'البريق|فندق ثلجي وجنون',
-          'الطفيلي|فيلم كوري عن الفوارق',
-          'قطار إلى بوسان|زومبي داخل قطار سريع',
-          'جزيرة شاتر|محقق ومستشفى على جزيرة',
-          'سبعة|تحقيق في جرائم غامضة',
-          'صمت الحملان|عميلة ومجرم عبقري',
-          'البريستيج|صراع سحرة محترفين',
-          'دجانغو الحر|ويسترن وانتقام',
-          'أوغاد مجهولون|مغامرة في الحرب العالمية',
-          'كيل بيل|انتقام وسيف ساموراي',
-          'توب غان|طيارون مقاتلون في السماء',
-          'جيمس بوند: سكاي فول|عميل سري بريطاني',
-          'بليد رانر 2049|مستقبل ومطاردو أندرويد',
-          'ماكس المجنون|مطاردات في الصحراء القاحلة',
-          'العائد|نجاة وسط الثلوج والدب',
-          'لوغان|بطل مخالب في آخر رحلته',
-          'ديدبول|بطل ساخر وكوميديا سوداء',
-          'دكتور سترينج|ساحر وفتح بوابات زمنية',
-          'النمر الأسود|مملكة واكاندا المتقدمة',
-          'الفك المفترس|قرش أبيض عملاق',
-          'إي تي|فضائي لطيف ودراجة طائرة',
-          'غودزيلا|وحش عملاق يهدد المدن',
-          'كينغ كونغ|غوريلا عملاقة على ناطحة',
-          'ليون المحترف|قاتل مأجور ونبتة',
-          'الفيل الأزرق|غموض ونفسية وهلوسة',
-          'ولاد رزق|سرقات ومغامرة شباب',
-          'تراب الماس|انتقام وسم غامض',
-          'عسل أسود|مصري يعود من أمريكا',
-          'الناظر|كوميديا مدرسة ومدير',
-          'اللمبي|كوميديا شعبية شهيرة',
-          'جاءنا البيان التالي|مراسل تلفزيوني ساخر',
-          'صعيدي في الجامعة الأمريكية|كوميديا جامعية شهيرة',
-          'إبراهيم الأبيض|أكشن وشوارع وحكايات',
-          'الجزيرة|صراع نفوذ في الصعيد',
-          'كيرة والجن|مقاومة وتاريخ في مصر',
-          'بيت الروبي|كوميديا عائلة ومشاهير',
-          'بوحة|كوميديا جزار ومغامرات',
-          'فول الصين العظيم|مسابقة طبخ في الصين',
-          'عندليب الدقي|أخوين وكوميديا غنائية',
-          'ظرف طارق|كوميديا اتصالات ومواقف',
-          'عمارة يعقوبيان|دراما وحكايات متشابكة',
-          'الإرهابي|كوميديا وتنكر في عائلة',
-          'شمس الزناتي|مجموعة تحمي واحة',
-          'رسالة إلى الوالي|فارس ينتقل للعصر الحديث',
-          'مندوب الليل|دراما وتشويق من الرياض',
-          'سطار|كوميديا مصارعة سعودية',
-          'الهامور|دراما احتيال ومساهمات',
-          'شمس المعارف|حلم سينما شباب سعودي',
-          'وجدة|طفلة ودراجة في الرياض',
-          'مسامير الفيلم|أنيميشن كوميدي سعودي',
-          'الخلاط+|مواقف اجتماعية ساخرة',
-          'العميل صفر|حارس أمن يحلم بالجاسوسية',
-          'خيال مآتة|جد يحكي مغامرة بروش',
-          'طيور الظلام|محاميان وطموح سياسي'
+          'Titanic|دراما ورومانسية على سفينة',
+          'Avatar|خيال علمي وكوكب أزرق',
+          'Joker|دراما نفسية وبطل شرير',
+          'Inception|أحلام داخل أحلام',
+          'Interstellar|سفر عبر الفضاء والثقب الأسود',
+          'The Godfather|دراما مافيا كلاسيكية',
+          'The Matrix|عالم افتراضي وحبتان',
+          'The Dark Knight|بطل خارق في غوثام',
+          'John Wick|أكشن وانتقام قاتل مأجور',
+          'Forrest Gump|قصة حياة استثنائية',
+          'Star Wars|ملحمة سيوف الليزر والفضاء',
+          'The Lord of the Rings|رحلة الخاتم والخيال الملحمي',
+          'Harry Potter|مدرسة السحر والعصي',
+          'Pirates of the Caribbean|مغامرات بحرية وكنوز',
+          'Jurassic Park|ديناصورات في جزيرة',
+          'Fight Club|أكشن وغموض نفسي',
+          'The Wolf of Wall Street|مال وطمع وكوميديا سوداء',
+          'Spider-Man|بطل خارق وخيوط عنكبوت',
+          'Avengers: Endgame|معركة أبطال مارفل الكبرى',
+          'Iron Man|بدلة حديدية وتقنية خارقة',
+          'Gladiator|حلبة روما التاريخية',
+          'Braveheart|معركة حرية أسكتلندية',
+          'The Shawshank Redemption|هروب وذكاء داخل السجن',
+          'Scarface|صعود وسقوط عصابات ميامي',
+          'Pulp Fiction|جريمة وحوارات شهيرة',
+          'Mission: Impossible|جاسوسية ومطاردات خطيرة',
+          'Fast & Furious|سباقات سيارات وعائلة',
+          'Batman|محقق الظلام في المدينة',
+          'Oppenheimer|قصة اختراع القنبلة الذرية',
+          'Dune|كوكب رملي وديدان عملاقة',
+          'Back to the Future|سيارة تسافر عبر الزمن',
+          'Ghostbusters|مطاردة أرواح في نيويورك',
+          'Home Alone|طفل يصد لصوصاً بفخاخ',
+          'Indiana Jones|عالم آثار ومغامرات',
+          'Terminator 2|روبوت قاتل من المستقبل',
+          'Rocky|ملاكمة وإرادة حديدية',
+          'The Karate Kid|تدريب فنون قتالية وصبر',
+          'Jumanji|لعبة لوحية تتحول لحقيقة',
+          'Toy Story|ألعاب تنبض بالحياة',
+          'The Lion King|مملكة الحيوانات والسافانا',
+          'Finding Nemo|سمكة ضائعة في المحيط',
+          'Shrek|غول أخضر وأميرته',
+          'Frozen|ملكة الثلج وشقيقتها',
+          'Ratatouille|فأر يحلم بأن يصبح شيفاً',
+          'Monsters, Inc.|شركة تخيف الأطفال ليلاً',
+          'Up|منزل يطير بآلاف البالونات',
+          'WALL-E|روبوت ينظف كوكب الأرض',
+          'Kung Fu Panda|دب باندا مقاتل كونغ فو',
+          'Coco|موسيقى وعالم الأجداد',
+          'Spirited Away|فتاة في عالم أرواح سحري',
+          'Cars|سباقات سيارات تتكلم',
+          'Minions|كائنات صفراء مضحكة',
+          'The Incredibles|عائلة أبطال خارقين',
+          'Aladdin|مصباح سحري وجني',
+          'Beauty and the Beast|قلعة مسحورة ووردة',
+          'Tarzan|شاب تربى في الغابة',
+          'Ice Age|ماموث وكسلان وسنجاب',
+          'Madagascar|حيوانات حديقة في جزيرة',
+          'How to Train Your Dragon|صداقة فتى وتنين',
+          'Zootopia|مدينة حيوانات وشرطية أرنب',
+          'The Conjuring|رعب وبيت مسكون',
+          'It|مهرج مرعب في المجاري',
+          'Saw|ألغاز واختبارات نجاة',
+          'Scream|قاتل مقنع واتصال هاتف',
+          'The Exorcist|كلاسيكية رعب شهيرة',
+          'A Quiet Place|البقاء بالصمت التام',
+          'The Shining|فندق ثلجي وجنون',
+          'Parasite|فيلم كوري عن الفوارق',
+          'Train to Busan|زومبي داخل قطار سريع',
+          'Shutter Island|محقق ومستشفى على جزيرة',
+          'Se7en|تحقيق في جرائم غامضة',
+          'The Silence of the Lambs|عميلة ومجرم عبقري',
+          'The Prestige|صراع سحرة محترفين',
+          'Django Unchained|ويسترن وانتقام',
+          'Inglourious Basterds|مغامرة في الحرب العالمية',
+          'Kill Bill|انتقام وسيف ساموراي',
+          'Top Gun|طيارون مقاتلون في السماء',
+          'Skyfall|عميل سري بريطاني',
+          'Blade Runner 2049|مستقبل ومطاردو أندرويد',
+          'Mad Max: Fury Road|مطاردات في الصحراء القاحلة',
+          'The Revenant|نجاة وسط الثلوج والدب',
+          'Logan|بطل مخالب في آخر رحلته',
+          'Deadpool|بطل ساخر وكوميديا سوداء',
+          'Doctor Strange|ساحر وفتح بوابات زمنية',
+          'Black Panther|مملكة واكاندا المتقدمة',
+          'Jaws|قرش أبيض عملاق',
+          'E.T.|فضائي لطيف ودراجة طائرة',
+          'Godzilla|وحش عملاق يهدد المدن',
+          'King Kong|غوريلا عملاقة على ناطحة',
+          'Goodfellas|صعود وسقوط في عالم المافيا'
         ],
         series: [
-          'بريكنق باد|مدرس كيمياء يتحول لإمبراطور',
-          'لعبة العروش|صراع ممالك وتنانين',
-          'بيكي بلايندرز|عصابة قبعات في برمنغهام',
-          'ديكستر|خبير دم وحياة مزدوجة',
-          'الموتى السائرون|نجاة في عالم الزومبي',
-          'سترينجر ثينقز|أطفال ووحوش الثمانينات',
-          'فايكنقز|محاربو الشمال وسفنهم',
-          'بيتر كول سول|محامٍ محتال وذكي',
-          'بريزون بريك|هروب عبقري بـ وشم',
-          'لا كاسا دي بابيل|سرقة بنك بأقنعة دالي',
-          'لعبة الحبار|ألعاب طفولة مميتة',
-          'ذا لاست أوف أس|رحلة نجاة بعد الوباء',
-          'آل سوبرانو|رئيس مافيا وطبيبة نفسية',
-          'ناركوس|مكافحة كارتل المخدرات',
-          'ذا واير|شرطة وشوارع بالتيمور',
-          'تشرنوبل|كارثة نووية حقيقية',
-          'شيرلوك|محقق عبقري في لندن',
-          'المكتب|كوميديا مدير وموظفين',
-          'فريندز|ستة أصدقاء ومقهى شهير',
-          'لوست|ناجون على جزيرة غامضة',
-          'دكتور هاوس|طبيب عبقري وغريب',
-          'لوبين|لص أنيق في باريس',
-          'وينزداي|فتاة غامضة في أكاديمية',
-          'آل التنين|حرب أهلية على العرش',
-          'دارك|سفر عبر الزمن وغموض',
-          'بلاك ميرور|تقنية مستقبلية مظلمة',
-          'ذا بويز|أبطال خارقون فاسدون',
-          'أوزارك|غسيل أموال بجانب بحيرة',
-          'ميندهنتر|علم نفس القتلة المتسلسلين',
-          'ترو ديتكتيف|محققان وجريمة معقدة',
-          'سكسشن|صراع عائلة على إمبراطورية',
-          'فارغو|جريمة وثلوج وكوميديا سوداء',
-          'غريس أناتومي|دراما أطباء ومستشفى',
-          'كيف قابلت أمكما|أب يحكي قصة شبابه',
-          'نظرية الانفجار العظيم|علماء وجارة جميلة',
-          'بروكلين ناين ناين|كوميديا مركز شرطة',
-          'العائلة الحديثة|ثلاث عائلات وكاميرا',
-          'ساوث بارك|رسوم كوميدية ساخرة',
-          'عائلة سمبسون|عائلة صفراء في سبرينغفيلد',
-          'ريك آند مورتي|عالم مجنون وحفيده',
-          'الماندالوريان|صائد جوائز وكائن صغير',
-          'ذا ويتشر|صائد وحوش بشعر أبيض',
-          'لوسيفر|تحقيقات ومالك ملهى',
-          'مستر روبوت|مخترق إلكتروني ومؤامرات',
-          'سوبر ناتشورال|أخوان يصطادان الوحوش',
-          'يوميات مصاص الدماء|مثلث حب ومصاصو دماء',
-          'ذئب مراهق|شاب يتحول لمستذئب',
-          'السهم|رامي قوس يحمي مدينته',
-          'ذا فلاش|أسرع رجل على الأرض',
-          'ديرديفيل|محامٍ كفيف ومقاتل ليلي',
-          'ذا بانشر|انتقام قاسٍ ضد العصابات',
-          'لوكي|رحلة عبر الخطوط الزمنية',
-          'واندا فيجن|حياة تلفزيونية وسحر',
-          'سيفيرانس|فصل ذاكرة العمل عن البيت',
-          'الدب|طاهٍ في مطبخ متوتر',
-          'تيد لاسو|مدرب أمريكي في إنجلترا',
-          'التاج|حكاية العائلة الملكية',
-          'كوبرا كاي|عودة خصوم الكاراتيه',
-          'أليس في بوردرلاند|ألعاب بقاء في طوكيو',
-          'من|بلدة تحبس زوارها ليلاً',
-          'سقوط منزل أشر|رعب وغموض عائلي',
-          'سيلو|ناجون تحت الأرض',
-          'فول أوت|ما بعد الكارثة النووية',
-          'شوغون|صراعات الساموراي في اليابان',
-          'أركين|أنيميشن مدينتان وصراع',
-          'طاش ما طاش|كوميديا سعودية رمضانية',
-          'شباب البومب|شباب ومواقف طريفة',
-          'سيلفي|اسكتشات اجتماعية ساخرة',
-          'العاصوف|دراما تاريخ الرياض',
-          'سكة سفر|ثلاثة إخوة وفندق على طريق',
-          'جاك العلم|أبو صامل ومقالب البر',
-          'رشاش|دراما مطاردة أمنية سعودية',
-          'اختطاف|غموض وتشويق أسري',
-          'ثانوية النسيم|حياة مدرسة ومراهقين',
-          'كحل أسود قلب أبيض|دراما خليجية قديمة',
-          'الزير سالم|ملحمة عربية وشعر وثأر',
-          'التغريبة الفلسطينية|دراما تاريخية مؤثرة',
-          'باب الحارة|حارة شامية وزعيمها',
-          'مرايا|كوميديا لوحات قصيرة',
-          'ضيعة ضايعة|كوميديا قروية سورية',
-          'بقعة ضوء|لوحات ساخرة متنوعة',
-          'الخوالي|حكاية شامية تراثية',
-          'الهيبة|نفوذ وحكايات جبلية',
-          'للموت|صديقتان وخطط خطيرة',
-          'روبي|دراما رومانسية وطموح',
-          'الكبير أوي|عمدة وشقيقه التوأم',
-          'الاختيار|بطولات وعمليات وطنية',
-          'جعفر العمدة|رجل أعمال يبحث عن ابنه',
-          'البرنس|خيانة إخوة وانتقام',
-          'لن أعيش في جلباب أبي|رحلة عصامي من الصفر',
-          'رأفت الهجان|جاسوسية عربية كلاسيكية',
-          'دموع في عيون وقحة|دراما مخابرات قديمة',
-          'ما وراء الطبيعة|طبيب وحوادث غامضة',
-          'سفاح الجيزة|جريمة وتشويق مبنية على قصة',
-          'الغرفة 207|فندق مسكون وأحداث مرعبة',
-          'الحشاشين|دراما تاريخية وحصن ألموت',
-          'أشغال شقة|كوميديا توأم ومربيات',
-          'موضوع عائلي|طباخ يكتشف ابنته',
-          'الوصية|تحدي خيرات وميراث كوميدي',
-          'ريح المدام|مقالب يومية ومواقف',
-          'عايزة أتجوز|عرسان وكوميديا طبيبة',
-          'نيللي وشريهان|بنتا عم ومسابقة كنز',
-          'فيفا أطاطا|جدة وحفيد ومواقف غريبة',
-          'بكار|طفل مصري وعنزة رشيدة',
-          'خالتي قماشة|أم متسلطة وأبناؤها',
-          'درب الزلق|كوميديا كويتية كلاسيكية',
-          'رقية وسبيكة|مفارقات عائلية كويتية',
-          'محظوظة ومبروكة|حياة شقيقتين بمواقف مضحكة',
-          'أم البنات|عائلة كبيرة وحكاياتها',
-          'زوارة الخميس|جمعة عائلية وأسرار',
-          'دفعة القاهرة|طلاب خليجيون في مصر',
-          'من شارع الهرم إلى|دراما عائلية خليجية',
-          'بيني وبينك|كوميديا خليجية محبوبة',
-          'غشمشم|شاب من القرية للمدينة',
-          'واي فاي|تقليد وكوميديا سريعة',
-          'حارة الشيخ|حكاية شعبية حجازية',
-          'قيامة أرطغرل|ملاحم وسيوف وتاريخ',
-          'المؤسس عثمان|تأسيس دولة وصراعات',
-          'وادي الذئاب|مخابرات ومافيا تركية',
-          'الحفرة|حي شعبي ورمز مشهور'
+          'Breaking Bad|مدرس كيمياء يتحول لإمبراطور',
+          'Game of Thrones|صراع ممالك وتنانين',
+          'Peaky Blinders|عصابة قبعات في برمنغهام',
+          'Dexter|خبير دم وحياة مزدوجة',
+          'The Walking Dead|نجاة في عالم الزومبي',
+          'Stranger Things|أطفال ووحوش الثمانينات',
+          'Vikings|محاربو الشمال وسفنهم',
+          'Better Call Saul|محامٍ محتال وذكي',
+          'Prison Break|هروب عبقري بوشم',
+          'Money Heist|سرقة بنك بأقنعة دالي',
+          'Squid Game|ألعاب طفولة مميتة',
+          'The Last of Us|رحلة نجاة بعد الوباء',
+          'The Sopranos|رئيس مافيا وطبيبة نفسية',
+          'Narcos|مكافحة كارتل المخدرات',
+          'The Wire|شرطة وشوارع بالتيمور',
+          'Chernobyl|كارثة نووية حقيقية',
+          'Sherlock|محقق عبقري في لندن',
+          'The Office|كوميديا مدير وموظفين',
+          'Friends|ستة أصدقاء ومقهى شهير',
+          'Lost|ناجون على جزيرة غامضة',
+          'House|طبيب عبقري وغريب',
+          'Lupin|لص أنيق في باريس',
+          'Wednesday|فتاة غامضة في أكاديمية',
+          'House of the Dragon|حرب أهلية على العرش',
+          'Dark|سفر عبر الزمن وغموض',
+          'Black Mirror|تقنية مستقبلية مظلمة',
+          'The Boys|أبطال خارقون فاسدون',
+          'Ozark|غسيل أموال بجانب بحيرة',
+          'Mindhunter|علم نفس القتلة المتسلسلين',
+          'True Detective|محققان وجريمة معقدة',
+          'Succession|صراع عائلة على إمبراطورية',
+          'Fargo|جريمة وثلوج وكوميديا سوداء',
+          'Grey\'s Anatomy|دراما أطباء ومستشفى',
+          'How I Met Your Mother|أب يحكي قصة شبابه',
+          'The Big Bang Theory|علماء وجارة جميلة',
+          'Brooklyn Nine-Nine|كوميديا مركز شرطة',
+          'Modern Family|ثلاث عائلات وكاميرا',
+          'South Park|رسوم كوميدية ساخرة',
+          'The Simpsons|عائلة صفراء في سبرينغفيلد',
+          'Rick and Morty|عالم مجنون وحفيده',
+          'The Mandalorian|صائد جوائز وكائن صغير',
+          'The Witcher|صائد وحوش بشعر أبيض',
+          'Lucifer|تحقيقات ومالك ملهى',
+          'Mr. Robot|مخترق إلكتروني ومؤامرات',
+          'Supernatural|أخوان يصطادان الوحوش',
+          'The Vampire Diaries|مثلث حب ومصاصو دماء',
+          'Teen Wolf|شاب يتحول لمستذئب',
+          'Arrow|رامي قوس يحمي مدينته',
+          'The Flash|أسرع رجل على الأرض',
+          'Daredevil|محامٍ كفيف ومقاتل ليلي',
+          'The Punisher|انتقام قاسٍ ضد العصابات',
+          'Loki|رحلة عبر الخطوط الزمنية',
+          'WandaVision|حياة تلفزيونية وسحر',
+          'Severance|فصل ذاكرة العمل عن البيت',
+          'The Bear|طاهٍ في مطبخ متوتر',
+          'Ted Lasso|مدرب أمريكي في إنجلترا',
+          'The Crown|حكاية العائلة الملكية',
+          'Cobra Kai|عودة خصوم الكاراتيه',
+          'Alice in Borderland|ألعاب بقاء في طوكيو',
+          'From|بلدة تحبس زوارها ليلاً',
+          'The Fall of the House of Usher|رعب وغموض عائلي',
+          'Silo|ناجون تحت الأرض',
+          'Fallout|ما بعد الكارثة النووية',
+          'Shogun|صراعات الساموراي في اليابان',
+          'Arcane|أنيميشن مدينتان وصراع'
         ],
         games: [
-          'غراند ثفت أوتو 5|عالم مفتوح وسرقات',
-          'ريد ديد ريدمبشن 2|رعاة بقر وخيول',
-          'ماينكرافت|مكعبات وبناء وبقاء',
-          'فورتنايت|باتل رويال وبناء',
-          'روكيت ليق|سيارات تلعب كرة قدم',
-          'فالورانت|تصويب وقدرات تكتيكية',
-          'رينبو سيكس سيج|اقتحام وتفجير جدران',
-          'كول أوف ديوتي: وورزون|معركة حربية جماعية',
-          'إي إيه سبورتس إف سي|كرة قدم واقعية',
-          'روبلوكس|عالم ألعاب متجدد',
-          'ببجي|بقاء ومقلاة شهيرة',
-          'أمونق أس|محتال في سفينة فضاء',
-          'فول قايز|سباق عقبات كرتوني',
-          'أوفرواتش 2|أبطال وقدرات جماعية',
-          'أبيكس ليجندز|باتل رويال سريع',
-          'ليق أوف ليجندز|ساحة معركة وممرات',
-          'كاونتر سترايك 2|تصويب وقنبلة وتفكيك',
-          'ذا لاست أوف أس|بقاء في عالم مصاب',
-          'قود أوف وور|محارب وفأس أسطورية',
-          'إلدن رينق|عالم خيال قاسٍ وزعماء',
-          'دارك سولز|تحدي صعب ونار مخيم',
-          'سيكيرو|ساموراي ومبارزات سريعة',
-          'بلودبورن|صيد وحوش في مدينة قوطية',
-          'شبح تسوشيما|ساموراي ورياح مرشدة',
-          'أساسنز كريد|تسلل وقفز فوق الأسطح',
-          'سبايدر مان|تأرجح بين ناطحات نيويورك',
-          'أنشارتد|بحث عن كنوز ومغامرات',
-          'هورايزون|ديناصورات آلية وقوس',
-          'ريزدنت إيفل|رعب ونجاة من فيروس',
-          'سايلنت هيل|ضباب وكوابيس مرعبة',
-          'ذا أوتلاست|كاميرا ليلية وهروب',
-          'ميتال غير سوليد|تسلل وصندوق كرتوني',
-          'ديفل ماي كراي|أكشن وسيف ومسدسان',
-          'هيتمان|تنكر واغتيال صامت',
-          'فار كراي|جزيرة وأشرار وأسلحة',
-          'ووتش دوقز|تهكير مدينة بالجوال',
-          'سايبر بانك 2077|مدينة مستقبلية مضيئة',
-          'ذا ويتشر 3|صيد وحوش وعالم ساحر',
-          'سكايرم|تنانين وصراخ أسطوري',
-          'بولدورز قيت 3|مغامرة نرد واختيارات',
-          'هوقوورتس ليقاسي|سحر ومكانس طائرة',
-          'أسيتو كورسا|محاكاة دريفت وسباقات',
-          'فورزا هورايزون|مهرجان سيارات عالم مفتوح',
-          'غران توريزمو|سباق حلبات واقعي',
-          'نيد فور سبيد|مطاردات شرطة وتعديل',
-          'ماريو كارت|سباق عربات وموز',
-          'سوبر ماريو|قفز وأنابيب وفطر',
-          'زيلدا|سيف ومملكة هايورول',
-          'سونيك|قنفذ أزرق سريع',
-          'بوكيمون|كرات صيد وكائنات',
-          'تيكن|قتال حلبة ومجموعات',
-          'مورتال كومبات|قتال دموي وحركات قاضية',
-          'ستريت فايتر|مبارزة وضربة طاقة',
-          'سوبر سماش بروس|حلبة قتال أبطال نينتندو',
-          'كراش بانديكوت|ثعلب وصناديق تفاح',
-          'سبايرو|تنين بنفسجي صغير',
-          'راتشيت آند كلانك|روبوت وأسلحة مجنونة',
-          'ليتل نايتميرز|رعب وصغير بمعطف أصفر',
-          'كاب هيد|رسوم قديمة وزعماء صعبين',
-          'هولو نايت|حشرة فارس تحت الأرض',
-          'ستارديو فالي|مزرعة هادئة ومواسم',
-          'تيراريا|مغامرة ثنائية الأبعاد',
-          'راست|بقاء وصناعة أسلحة',
-          'آرك|ترويض ديناصورات وبناء',
-          'ذا فورست|غابة وكهوف ومواقف رعب',
-          'ليثال كومباني|جمع خردة في أقمار مرعبة',
-          'فازمو فوبيا|كشف أشباح بأدوات',
-          'ديد باي دايلايت|أربعة ناجين وقاتل',
-          'إت تيكس تو|مغامرة تعاونية لزوجين',
-          'أوفر كوكد|فوضى طبخ سريعة',
-          'بورتال|مسدس بوابات وألغاز',
-          'هاف لايف|عتلة حديدية وعلماء',
-          'بايو شوك|مدينة تحت البحر',
-          'ديث ستراندنغ|توصيل طرود في عالم مهجور',
-          'آلان ويك|كاتب وكشاف ضوء',
-          'قيتار هيرو|عزف على أزرار ملونة',
-          'باك مان|دائرة صفراء وأشباح',
-          'تتريس|ترتيب قطع تتساقط',
-          'أنغري بيردز|طيور بمقلاع وخنازير',
-          'كلاش رويال|أبراج وبطاقات استراتيجية'
+          'Grand Theft Auto V|عالم مفتوح وسرقات',
+          'Red Dead Redemption 2|رعاة بقر وخيول',
+          'Minecraft|مكعبات وبناء وبقاء',
+          'Fortnite|باتل رويال وبناء',
+          'Rocket League|سيارات تلعب كرة قدم',
+          'Valorant|تصويب وقدرات تكتيكية',
+          'Rainbow Six Siege|اقتحام وتفجير جدران',
+          'Call of Duty: Warzone|معركة حربية جماعية',
+          'EA Sports FC|كرة قدم واقعية',
+          'Roblox|عالم ألعاب متجدد',
+          'PUBG|بقاء ومقلاة شهيرة',
+          'Among Us|محتال في سفينة فضاء',
+          'Fall Guys|سباق عقبات كرتوني',
+          'Overwatch 2|أبطال وقدرات جماعية',
+          'Apex Legends|باتل رويال سريع',
+          'League of Legends|ساحة معركة وممرات',
+          'Counter-Strike 2|تصويب وقنبلة وتفكيك',
+          'The Last of Us|بقاء في عالم مصاب',
+          'God of War|محارب وفأس أسطورية',
+          'Elden Ring|عالم خيال قاسٍ وزعماء',
+          'Dark Souls|تحدي صعب ونار مخيم',
+          'Sekiro|ساموراي ومبارزات سريعة',
+          'Bloodborne|صيد وحوش في مدينة قوطية',
+          'Ghost of Tsushima|ساموراي ورياح مرشدة',
+          'Assassin\'s Creed|تسلل وقفز فوق الأسطح',
+          'Spider-Man|تأرجح بين ناطحات نيويورك',
+          'Uncharted|بحث عن كنوز ومغامرات',
+          'Horizon|ديناصورات آلية وقوس',
+          'Resident Evil|رعب ونجاة من فيروس',
+          'Silent Hill|ضباب وكوابيس مرعبة',
+          'Outlast|كاميرا ليلية وهروب',
+          'Metal Gear Solid|تسلل وصندوق كرتوني',
+          'Devil May Cry|أكشن وسيف ومسدسان',
+          'Hitman|تنكر واغتيال صامت',
+          'Far Cry|جزيرة وأشرار وأسلحة',
+          'Watch Dogs|تهكير مدينة بالجوال',
+          'Cyberpunk 2077|مدينة مستقبلية مضيئة',
+          'The Witcher 3|صيد وحوش وعالم ساحر',
+          'Skyrim|تنانين وصراخ أسطوري',
+          'Baldur\'s Gate 3|مغامرة نرد واختيارات',
+          'Hogwarts Legacy|سحر ومكانس طائرة',
+          'Assetto Corsa|محاكاة دريفت وسباقات',
+          'Forza Horizon|مهرجان سيارات عالم مفتوح',
+          'Gran Turismo|سباق حلبات واقعي',
+          'Need for Speed|مطاردات شرطة وتعديل',
+          'Mario Kart|سباق عربات وموز',
+          'Super Mario|قفز وأنابيب وفطر',
+          'Zelda|سيف ومملكة هايورول',
+          'Sonic|قنفذ أزرق سريع',
+          'Pokémon|كرات صيد وكائنات',
+          'Tekken|قتال حلبة ومجموعات',
+          'Mortal Kombat|قتال دموي وحركات قاضية',
+          'Street Fighter|مبارزة وضربة طاقة',
+          'Super Smash Bros.|حلبة قتال أبطال نينتندو',
+          'Crash Bandicoot|ثعلب وصناديق تفاح',
+          'Spyro|تنين بنفسجي صغير',
+          'Ratchet & Clank|روبوت وأسلحة مجنونة',
+          'Little Nightmares|رعب وصغير بمعطف أصفر',
+          'Cuphead|رسوم قديمة وزعماء صعبين',
+          'Hollow Knight|حشرة فارس تحت الأرض',
+          'Stardew Valley|مزرعة هادئة ومواسم',
+          'Terraria|مغامرة ثنائية الأبعاد',
+          'Rust|بقاء وصناعة أسلحة',
+          'ARK|ترويض ديناصورات وبناء',
+          'The Forest|غابة وكهوف ومواقف رعب',
+          'Lethal Company|جمع خردة في أقمار مرعبة',
+          'Phasmophobia|كشف أشباح بأدوات',
+          'Dead by Daylight|أربعة ناجين وقاتل',
+          'It Takes Two|مغامرة تعاونية لزوجين',
+          'Overcooked|فوضى طبخ سريعة',
+          'Portal|مسدس بوابات وألغاز',
+          'Half-Life|عتلة حديدية وعلماء',
+          'BioShock|مدينة تحت البحر',
+          'Death Stranding|توصيل طرود في عالم مهجور',
+          'Alan Wake|كاتب وكشاف ضوء',
+          'Guitar Hero|عزف على أزرار ملونة',
+          'Pac-Man|دائرة صفراء وأشباح',
+          'Tetris|ترتيب قطع تتساقط',
+          'Angry Birds|طيور بمقلاع وخنازير',
+          'Clash Royale|أبراج وبطاقات استراتيجية'
         ],
         general: [
-          'كبسة سعودية|طبق شعبي شهير',
-          'دلة قهوة سعودية|تقديم وفنجال ضيافة',
           'حلاقة شعر|مقص وماكينة ومرآة',
           'طبيب أسنان|كرسي وفحص وألم',
           'طيار هليكوبتر|مراوح وتحكم بالسماء',
@@ -1462,12 +1300,12 @@
           'ركوب قطار الملاهي|صراخ وهبوط سريع',
           'شخص خايف من الصرصور|نط وتأشير ورعب مضحك',
           'طفل يبكي عشان اللعبة|دبدبة بالأرض وصراخ',
-          'واحد نايم في الفصل|نوم خفي وفزعة من الاستاذ',
+          'واحد نايم في الفصل|نوم خفي وفزعة من الأستاذ',
           'شخص يغسل سيارة|رغوة وممسحة وزجاج',
           'ميكانيكي يغيّر بنشر|فك صواميل ورفع سيارة',
           'عامل توصيل طلبات|دق باب وتسليم كيس',
           'جمل يمشي في الصحراء|خطوات بطيئة وسنام',
-          'قرد ياكل موز|حك رأس وتقشير',
+          'قرد يأكل موز|حك رأس وتقشير',
           'بطريق يمشي على الثلج|تمايل ظريف يمين ويسار',
           'نمر يصطاد فريسة|زحف صامت وانقضاض',
           'ديك يصيح الفجر|رفرفة وصياح عالٍ',
@@ -1487,46 +1325,46 @@
           'تسلق جبل إفرست|برد وتسلق بالحبال'
         ],
         anime: [
-          'ون بيس|قراصنة وكنز وقبعة قش',
-          'ناروتو|نينجا وقرية الورق',
-          'هجوم العمالقة|أسوار وأدوات طيران',
-          'ديث نوت|مفكرة أسماء وغموض',
-          'دراغون بول|قتال وكرات التنين',
-          'قاتل الشياطين|سيوف وتنفس الماء والنار',
-          'جوجوتسو كايسن|لعنات وقتال وسحر',
-          'هنتر x هنتر|امتحان صيادين ومغامرات',
-          'بليتش|أرواح وسيوف ضخمة',
-          'كونان|محقق صغير ونظارات',
-          'فل ميتال ألكميست|أخوان وخيمياء',
-          'ماي هيرو أكاديميا|أكاديمية قوى خارقة',
-          'ون بانش مان|بطل بلكمة واحدة',
-          'طوكيو غول|قناع وأقوى الغيلان',
-          'كود غياس|قوة عين وشطرنج',
-          'ستاينز غيت|سفر عبر الزمن ورسائل',
-          'سولو ليفلينق|صياد يتطور وحده',
-          'تشينسو مان|منشار ورأس فريد',
-          'سباي x فاميلي|جاسوس وقاتلة وطفلة',
-          'بلاك كلوفر|سحر بدون طاقة',
-          'موب سايكو 100|قوى نفسية وعداد',
-          'هايكيو|كرة طائرة وحماس عالٍ',
-          'بلو لوك|مهاجمون وأنانية كروية',
-          'سلام دانك|كرة سلة وشعر أحمر',
-          'الكابتن ماجد|ملعب طويل وتسديدات',
-          'جوجو|وقفات استعراضية وأرواح',
-          'فينلاند ساغا|فايكنغ وثأر وسلام',
-          'بيرسيرك|سيف ضخم ومصير قاسٍ',
-          'إيفانجيليون|روبوتات عملاقة ونفسية',
-          'كاوبوي بيبوب|صائدو جوائز في الفضاء',
-          'سورد آرت أونلاين|عالم لعبة افتراضية',
-          'هاجيمي نو إيبو|ملاكمة وإرادة قوية',
-          'غينتاما|ساموراي كوميدي وساخر',
-          'يوغي يو|بطاقات وحوش ومبارزة',
-          'توم وجيري|قط وفأر ومطاردات',
-          'سبونج بوب|إسفنجة وقاع الهامور',
-          'وقت المغامرة|فتى وكلب مطاطي',
-          'بن تن|ساعة تحوّل لفضائيين',
-          'عدنان ولينا|مغامرة وقدم قوية',
-          'غريندايزر|روبوت فضائي وحماية الأرض'
+          'One Piece|قراصنة وكنز وقبعة قش',
+          'Naruto|نينجا وقرية الورق',
+          'Attack on Titan|أسوار وأدوات طيران',
+          'Death Note|مفكرة أسماء وغموض',
+          'Dragon Ball|قتال وكرات التنين',
+          'Demon Slayer|سيوف وتنفس الماء والنار',
+          'Jujutsu Kaisen|لعنات وقتال وسحر',
+          'Hunter x Hunter|امتحان صيادين ومغامرات',
+          'Bleach|أرواح وسيوف ضخمة',
+          'Detective Conan|محقق صغير ونظارات',
+          'Fullmetal Alchemist|أخوان وخيمياء',
+          'My Hero Academia|أكاديمية قوى خارقة',
+          'One Punch Man|بطل بلكمة واحدة',
+          'Tokyo Ghoul|قناع وأقوى الغيلان',
+          'Code Geass|قوة عين وشطرنج',
+          'Steins;Gate|سفر عبر الزمن ورسائل',
+          'Solo Leveling|صياد يتطور وحده',
+          'Chainsaw Man|منشار ورأس فريد',
+          'Spy x Family|جاسوس وقاتلة وطفلة',
+          'Black Clover|سحر بدون طاقة',
+          'Mob Psycho 100|قوى نفسية وعداد',
+          'Haikyuu!!|كرة طائرة وحماس عالٍ',
+          'Blue Lock|مهاجمون وأنانية كروية',
+          'Slam Dunk|كرة سلة وشعر أحمر',
+          'Captain Tsubasa|ملعب طويل وتسديدات',
+          'JoJo\'s Bizarre Adventure|وقفات استعراضية وأرواح',
+          'Vinland Saga|فايكنغ وثأر وسلام',
+          'Berserk|سيف ضخم ومصير قاسٍ',
+          'Neon Genesis Evangelion|روبوتات عملاقة ونفسية',
+          'Cowboy Bebop|صائدو جوائز في الفضاء',
+          'Sword Art Online|عالم لعبة افتراضية',
+          'Hajime no Ippo|ملاكمة وإرادة قوية',
+          'Gintama|ساموراي كوميدي وساخر',
+          'Yu-Gi-Oh!|بطاقات وحوش ومبارزة',
+          'Tom and Jerry|قط وفأر ومطاردات',
+          'SpongeBob SquarePants|إسفنجة وقاع الهامور',
+          'Adventure Time|فتى وكلب مطاطي',
+          'Ben 10|ساعة تحوّل لفضائيين',
+          'Future Boy Conan|مغامرة وقدم قوية',
+          'UFO Robot Grendizer|روبوت فضائي وحماية الأرض'
         ]
       };
 
@@ -1551,9 +1389,6 @@
         'لولو الفرح', 'طارق المغامر', 'أبو فلة', 'فيصل الشجاع', 'العنود', 'راكان'
       ];
 
-      // =====================================================================
-      // 3. STATE & SAFE PERSISTENCE (mathelha_v2_state)
-      // =====================================================================
       const STORAGE_KEY = 'mathelha_v2_state';
 
       function readSaved() {
@@ -1608,9 +1443,6 @@
         confettiRaf: null
       };
 
-      // =====================================================================
-      // 4. WEB AUDIO API ENGINE
-      // =====================================================================
       let actx = null;
       function playTone(freq, dur, type, vol, delay) {
         if (state.muted) return;
@@ -1659,9 +1491,6 @@
         }
       };
 
-      // =====================================================================
-      // 5. QR CODE ENGINE (qrcode-generator@1.4.4, 3-CDN fallback, UTF-8 safe)
-      // =====================================================================
       let qrStatus = 'idle';
       let qrCallbacks = [];
 
@@ -1800,9 +1629,6 @@
         if (state.currentCard) renderQrInto('qr-box', state.currentCard);
       };
 
-      // =====================================================================
-      // 6. HELPERS
-      // =====================================================================
       function countArabicWords(title) {
         const parts = String(title || '').trim().split(/\s+/).filter(Boolean);
         const n = parts.length;
@@ -1891,9 +1717,6 @@
         state.confettiRaf = requestAnimationFrame(frame);
       }
 
-      // =====================================================================
-      // 7. NAVIGATION, THEME & HEADER
-      // =====================================================================
       function applyTheme() {
         document.documentElement.setAttribute('data-theme', state.theme);
         document.getElementById('btn-theme').textContent = state.theme === 'light' ? '🌙' : '☀️';
@@ -1956,7 +1779,6 @@
         }
       };
 
-      // Modals
       window.openRulesModal = function () {
         SFX.click();
         const m = document.getElementById('rules-modal');
@@ -1982,9 +1804,6 @@
         showScreen('screen-landing');
       };
 
-      // =====================================================================
-      // 8. SETUP STUDIO
-      // =====================================================================
       function renderSetup() {
         document.getElementById('input-team-a').value = state.teams.a.name;
         document.getElementById('input-team-b').value = state.teams.b.name;
@@ -2112,7 +1931,6 @@
         document.getElementById('bar-time').textContent = String(state.duration);
       }
 
-      // Inline Reset Confirmation (no alert/confirm!)
       window.promptResetHistory = function () {
         document.getElementById('btn-reset-init').classList.add('hidden');
         document.getElementById('btn-reset-yes').classList.remove('hidden');
@@ -2133,9 +1951,6 @@
         showToast('تم تصفير سجل البطاقات الملعوبة! ♻️');
       };
 
-      // =====================================================================
-      // 9. LIVE BROADCAST TEAM DRAW (Fisher-Yates)
-      // =====================================================================
       window.startLottery = function () {
         SFX.click();
         state.teams.a.name = document.getElementById('input-team-a').value.trim() || 'فريق البرق';
@@ -2220,9 +2035,6 @@
         });
       }
 
-      // =====================================================================
-      // 10. MATCH FLOW, HANDOFF & VIP SECRET QR STAGE
-      // =====================================================================
       function buildDeck() {
         const pool = CARDS.filter(c => state.enabledCats[c.c]);
         let unused = pool.filter(c => !state.playedIds.has(c.id));
@@ -2348,7 +2160,6 @@
         m.classList.add('hidden'); m.classList.remove('flex');
       };
 
-      // Hold-to-reveal with live progress bar
       let holdTimer = null;
       function bindHoldReveal() {
         const btn = document.getElementById('btn-hold-reveal');
@@ -2370,9 +2181,6 @@
         ['mouseup', 'mouseleave', 'touchend', 'touchcancel', 'pointerup'].forEach(ev => btn.addEventListener(ev, end));
       }
 
-      // =====================================================================
-      // 11. ACTIVE CHRONO TIMER STAGE
-      // =====================================================================
       window.startActingStage = function () {
         SFX.click();
         state.isPaused = false;
@@ -2457,9 +2265,6 @@
         showScreen('screen-qr');
       };
 
-      // =====================================================================
-      // 12. SUMMARY & VICTORY PODIUM
-      // =====================================================================
       window.finishTurn = function (won) {
         stopAllTimers();
         state.lastWon = won;
@@ -2565,7 +2370,6 @@
         prepareTurnHandoff();
       };
 
-      // Keyboard Shortcuts
       window.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           window.closeRulesModal();
@@ -2579,7 +2383,6 @@
         }
       });
 
-      // Init
       applyTheme();
       document.getElementById('btn-mute').textContent = state.muted ? '🔇' : '🔊';
       ensureQrLib(false);
